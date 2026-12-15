@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: https://renovatebot.github.io/helm-charts
       chart: renovate
-      targetRevision: "46.251.0"
+      targetRevision: "46.456.1"
       helm:
         valueFiles:
           - $values/app/CD/renovate/values.yaml
