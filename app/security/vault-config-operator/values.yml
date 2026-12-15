@@ -2,7 +2,6 @@ replicaCount: 1
 
 image:
   repository: quay.io/redhat-cop/vault-config-operator
-  tag: "v0.8.51"
   pullPolicy: IfNotPresent
 
 env:
