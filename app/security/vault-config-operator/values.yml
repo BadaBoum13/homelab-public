@@ -1,9 +1,5 @@
 replicaCount: 1
 
-image:
-  repository: quay.io/redhat-cop/vault-config-operator
-  pullPolicy: IfNotPresent
-
 env:
   - name: VAULT_ADDR
     value: "http://openbao.security.svc:8200"
