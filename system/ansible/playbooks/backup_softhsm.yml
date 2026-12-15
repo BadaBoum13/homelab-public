@@ -1,0 +1,36 @@
+---
+# Create a tarball of the SoftHSM2 token directory and download it locally.
+# Usage: ansible-playbook -i inventories/prod/inventory.yml playbooks/backup_softhsm.yml
+# Optional: -e hsm_backup_local_dir=/path/to/dir
+# The archive contains the unseal private key: encrypt it and store it
+# separately from the PINs.
+- name: Back up SoftHSM2 token
+  hosts: amd64
+  become: true
+
+  vars:
+    hsm_token_dir: /var/lib/softhsm/tokens
+    hsm_conf_path: /etc/softhsm2.conf
+    hsm_backup_remote: /root/softhsm2-backup.tar.gz
+    hsm_backup_local_dir: "{{ lookup('env', 'HOME') }}/softhsm-backup"
+
+  tasks:
+    - name: Create tarball of token directory and config
+      ansible.builtin.archive:
+        path:
+          - "{{ hsm_token_dir }}"
+          - "{{ hsm_conf_path }}"
+        dest: "{{ hsm_backup_remote }}"
+        format: gz
+        mode: "0600"
+
+    - name: Download tarball to the control machine
+      ansible.builtin.fetch:
+        src: "{{ hsm_backup_remote }}"
+        dest: "{{ hsm_backup_local_dir }}/{{ inventory_hostname }}-softhsm2-{{ ansible_date_time.date }}.tar.gz"
+        flat: true
+
+    - name: Remove tarball from the node
+      ansible.builtin.file:
+        path: "{{ hsm_backup_remote }}"
+        state: absent

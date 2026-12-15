@@ -47,9 +47,20 @@ pkcs11-tool \
   --keypairgen --key-type rsa:4096 \
   --label "openbao-unseal-key" --id 01
 
-# Export and back up the token (store in Dashlane or similar)
-softhsm2-util --export-token
 ```
+
+### Back up the SoftHSM2 token
+
+`softhsm2-util` cannot export a token and the keys are non-extractable, so the backup is a tarball of the token directory (`/var/lib/softhsm/tokens`) and `/etc/softhsm2.conf`. Run the playbook from `system/ansible`:
+
+```bash
+ansible-playbook -i inventories/prod/inventory.yml playbooks/backup_softhsm.yml
+# optional: -e hsm_backup_local_dir=/path/to/dir   (default: ~/softhsm-backup)
+```
+
+It archives on the node, downloads `<host>-softhsm2-<date>.tar.gz` locally, then removes the remote copy. The archive holds the unseal private key: encrypt it (age/gpg), store it in Dashlane or similar, and keep it apart from the PINs. Also back up the OpenBao data on the Longhorn PVC, since the HSM key only wraps the master key.
+
+**Restore**: stop OpenBao, extract the tarball with `tar xzf <file> -C /` on the node, then check `softhsm2-util --show-slots` lists `openbao-token`. Re-run the bootstrap playbook to reapply the `softhsm` group permissions.
 
 ### Create the Kubernetes PIN secret
 
