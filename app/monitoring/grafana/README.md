@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Grafana Operator
 
 Deploying Grafana using the Grafana Operator helm chart.
@@ -20,9 +19,7 @@ VictoriaLogs (logs)        ──┼──► Grafana ──► dashboards
 **Sync wave**: 2
 
 ```bash
-helm repo add grafana https://grafana.github.io/helm-charts
-helm repo update
-helm upgrade --install grafana-operator grafana/grafana-operator -f values.yaml -n monitoring
+helm upgrade --install grafana-operator oci://ghcr.io/grafana/helm-charts/grafana-operator --version 5.26.0 -f values.yaml -n monitoring
 ```
 
 ## Values Reference
@@ -48,4 +45,4 @@ See grafana-operator documentation for managing dashboards:
 ## Resources
 
 - [Grafana Documentation](https://grafana.com/docs/)
-- [Helm Chart values reference](https://github.com/grafana/helm-charts/blob/main/charts/grafana/values.yaml)
+- [Helm Chart values reference](https://github.com/grafana/helm-charts/blob/main/charts/grafana-operator/values.yaml)

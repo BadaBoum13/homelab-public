@@ -1,0 +1,10 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaFolder
+metadata:
+  name: applications
+  namespace: monitoring
+spec:
+  instanceSelector:
+    matchLabels:
+      app: "grafana"
+  title: Applications

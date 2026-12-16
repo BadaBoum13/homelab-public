@@ -11,6 +11,8 @@ controllers:
                 key: uri
 
 immich:
+  metrics:
+    enabled: true
   persistence:
     library:
       existingClaim: immich-library   # crd/library-pvc.yaml

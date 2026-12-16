@@ -8,9 +8,9 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: https://grafana.github.io/helm-charts
-      chart: grafana
-      targetRevision: "10.5.15"
+    - repoURL: oci://ghcr.io/grafana/helm-charts
+      chart: grafana-operator
+      targetRevision: "5.26.0"
       helm:
         valueFiles:
           - $values/app/monitoring/grafana/values.yaml
@@ -26,3 +26,5 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      # grafana-operator CRDs exceed the 256KiB last-applied-configuration annotation limit
+      - ServerSideApply=true

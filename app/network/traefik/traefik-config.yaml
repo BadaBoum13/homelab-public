@@ -20,4 +20,11 @@ spec:
       - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
     service:
       enabled: true
+    metrics:
+      prometheus:
+        # headless metrics Service (port 9100) + ServiceMonitor scraped by vmagent
+        service:
+          enabled: true
+        serviceMonitor:
+          enabled: true
 

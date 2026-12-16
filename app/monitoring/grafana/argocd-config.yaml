@@ -12,8 +12,8 @@ spec:
     targetRevision: HEAD
     path: app/monitoring/grafana
     directory:
-      recurse: false
-      include: "external-secret.yml"
+      recurse: true
+      include: "crd/**"
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
