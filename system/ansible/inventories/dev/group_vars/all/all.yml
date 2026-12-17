@@ -1,5 +1,5 @@
 env: dev
-k3s_release_version: v1.36
+k3s_release_version: v1.37
 
 harden_ssh: false
 enable_hsm: true
