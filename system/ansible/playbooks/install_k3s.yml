@@ -19,13 +19,14 @@
           Description=Uncordon this node after k3s is ready
           After=k3s.service
           Requires=k3s.service
+          StartLimitIntervalSec=0
 
           [Service]
           Type=oneshot
+          RemainAfterExit=yes
           ExecStart=/usr/local/bin/kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml uncordon %H
           Restart=on-failure
           RestartSec=5s
-          StartLimitBurst=10
 
           [Install]
           WantedBy=multi-user.target
